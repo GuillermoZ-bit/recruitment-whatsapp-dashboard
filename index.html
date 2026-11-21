@@ -302,7 +302,6 @@
 
         <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between hidden md:flex shrink-0">
             <div>
-                <!-- CABECERA DEL SIDEBAR CON EL LOGO APLI -->
                 <div class="h-16 flex items-center px-5 border-b border-slate-100 gap-2.5">
                     <img src="logo-apli.jpg" alt="Apli Reclutamiento" class="h-10 w-auto object-contain rounded"
                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
@@ -359,7 +358,6 @@
                         </svg>
                         Tablero Kanban
                     </button>
-                    <!-- El botón de No continúan también funciona como zona para soltar tarjetas y descartarlas -->
                     <button onclick="cambiarVista('descartados')" id="nav-descartados"
                         ondragover="permitirSoltarPeligro(event, this)" ondragleave="salirZonaSoltarPeligro(this)"
                         ondrop="soltarEnColumna(event, 'descartado', this)"
@@ -389,7 +387,6 @@
                 </nav>
             </div>
 
-            <!-- TARJETA INFERIOR DE PERFIL -->
             <div class="p-4 border-t border-slate-100">
                 <div class="bg-slate-50/90 p-3.5 rounded-2xl border border-slate-200/70 space-y-3">
                     <div onclick="cambiarVista('ajustes')" class="flex items-center gap-3 cursor-pointer group">
@@ -419,7 +416,6 @@
         </aside>
 
         <div class="flex-1 flex flex-col overflow-hidden">
-            <!-- TOPBAR CON BOTÓN DE EXPORTAR EXCEL / CSV Y MODO OSCURO -->
             <header
                 class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between gap-3 shrink-0">
                 <div class="flex items-center gap-4 flex-1 max-w-md">
@@ -435,14 +431,12 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2.5">
-                    <!-- Interruptor de Modo Oscuro / Claro -->
                     <button type="button" onclick="toggleDarkMode()" title="Cambiar entre Modo Oscuro y Modo Claro"
                         class="btn-theme-toggle px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition flex items-center gap-1.5 shadow-2xs">
                         <span class="theme-icon text-sm">🌙</span>
                         <span class="theme-text hidden xl:inline">Modo Oscuro</span>
                     </button>
 
-                    <!-- MENÚ DESPLEGABLE DE EXPORTACIÓN A EXCEL / CSV -->
                     <div class="relative" id="export-dropdown-wrapper">
                         <button type="button" onclick="toggleMenuExportar()"
                             title="Descargar listado en CSV para Excel o Nómina"
@@ -508,7 +502,6 @@
             </header>
 
             <main class="flex-1 overflow-y-auto p-6">
-                <!-- ENCABEZADO DEL KANBAN / DESCARTADOS -->
                 <div id="encabezado-operativo"
                     class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
@@ -519,19 +512,15 @@
                         <p id="subtitulo-vista" class="text-sm text-slate-500 mt-0.5">Arrastra y suelta las tarjetas
                             entre columnas para avanzar o descartar postulantes en tiempo real.</p>
                     </div>
-                    <!-- Botón para vaciar todos los descartados de golpe -->
                     <button id="btn-vaciar-descartados" onclick="vaciarDescartados()"
                         class="hidden self-start md:self-auto bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-4 py-2 rounded-xl text-xs font-semibold transition items-center gap-2 shadow-2xs">
                         <span>🗑️</span> Eliminar todos los descartados
                     </button>
                 </div>
 
-                <!-- PÍLDORAS DE FILTRO POR PUESTO -->
                 <div class="flex flex-wrap items-center gap-2 mb-5" id="filtros-puestos"></div>
 
-                <!-- ========================================== -->
-                <!-- BARRA SUPERIOR DE KPIs EN TIEMPO REAL      -->
-                <!-- ========================================== -->
+                <!-- BARRA SUPERIOR DE KPIs EN TIEMPO REAL -->
                 <div id="barra-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                     <div
                         class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between gap-3">
@@ -603,10 +592,7 @@
                     </div>
                 </div>
 
-                <!-- ========================================== -->
-                <!-- ZONA RÁPIDA DE DESCARTE (DRAG & DROP)      -->
-                <!-- Se muestra automáticamente al arrastrar    -->
-                <!-- ========================================== -->
+                <!-- ZONA RÁPIDA DE DESCARTE (DRAG & DROP) -->
                 <div id="zona-drop-descarte" ondragover="permitirSoltarPeligro(event, this)"
                     ondragleave="salirZonaSoltarPeligro(this)" ondrop="soltarEnColumna(event, 'descartado', this)"
                     class="hidden mb-5 p-3.5 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/70 text-rose-600 text-xs font-bold items-center justify-center gap-2 transition-all">
@@ -616,7 +602,6 @@
 
                 <!-- VISTA 1: TABLERO KANBAN CON SOPORTE DRAG & DROP -->
                 <div id="vista-kanban" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-                    <!-- Columna 1: Nuevos Postulantes -->
                     <div id="drop-col-nuevo" ondragover="permitirSoltar(event, this)"
                         ondragleave="salirZonaSoltar(this)" ondrop="soltarEnColumna(event, 'nuevo', this)"
                         class="bg-slate-100/70 rounded-xl p-4 border-2 border-slate-200/60 transition-all">
@@ -631,7 +616,6 @@
                         <div id="col-nuevo" class="space-y-3 min-h-[240px]"></div>
                     </div>
 
-                    <!-- Columna 2: En Entrevista -->
                     <div id="drop-col-entrevista" ondragover="permitirSoltar(event, this)"
                         ondragleave="salirZonaSoltar(this)" ondrop="soltarEnColumna(event, 'entrevista', this)"
                         class="bg-slate-100/70 rounded-xl p-4 border-2 border-slate-200/60 transition-all">
@@ -646,7 +630,6 @@
                         <div id="col-entrevista" class="space-y-3 min-h-[240px]"></div>
                     </div>
 
-                    <!-- Columna 3: Aprobados / Continúan -->
                     <div id="drop-col-aprobado" ondragover="permitirSoltar(event, this)"
                         ondragleave="salirZonaSoltar(this)" ondrop="soltarEnColumna(event, 'aprobado', this)"
                         class="bg-slate-100/70 rounded-xl p-4 border-2 border-slate-200/60 transition-all">
@@ -665,11 +648,8 @@
                 <!-- VISTA 2: CANDIDATOS DESCARTADOS -->
                 <div id="vista-descartados" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-                <!-- ========================================== -->
-                <!-- VISTA 3: AJUSTES Y CUENTA                  -->
-                <!-- ========================================== -->
+                <!-- VISTA 3: AJUSTES Y CUENTA -->
                 <div id="vista-ajustes" class="hidden max-w-5xl mx-auto space-y-6 pb-12">
-
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
@@ -710,7 +690,6 @@
                         </button>
                     </div>
 
-                    <!-- BLOQUE 1: PERFIL DE USUARIO -->
                     <div id="sec-perfil" class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
                         <div
                             class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5 mb-6">
@@ -833,7 +812,6 @@
                         </div>
                     </div>
 
-                    <!-- BLOQUE 2: ÁREAS DE CLASIFICACIÓN DE CANDIDATOS -->
                     <div id="sec-areas" class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                             <div>
@@ -856,7 +834,6 @@
                         <div id="grid-areas-config" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                     </div>
 
-                    <!-- BARRA INTERMEDIA DE GUARDADO Y SINCRONIZACIÓN -->
                     <div
                         class="bg-white rounded-2xl border border-slate-200/90 px-6 py-4 shadow-md flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center gap-2.5 text-xs text-slate-600">
@@ -876,7 +853,6 @@
                         </div>
                     </div>
 
-                    <!-- BLOQUE 3: AUTOMATIZACIONES DEL FLUJO DE RECLUTAMIENTO -->
                     <div id="sec-automatizaciones"
                         class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
                         <div class="mb-6">
@@ -1023,7 +999,6 @@
                         </div>
                     </div>
 
-                    <!-- BLOQUE 4: COPIA DE SEGURIDAD Y REGISTRO DE AUDITORÍA -->
                     <div id="sec-auditoria"
                         class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center gap-3.5">
@@ -1043,7 +1018,6 @@
                             <span>🕒</span> Ver historial de cambios
                         </button>
                     </div>
-
                 </div>
             </main>
         </div>
@@ -1109,7 +1083,6 @@
                     <label class="block text-xs sm:text-sm font-semibold text-slate-200 mb-3">1. Selecciona la etapa
                         destino en el pipeline</label>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
                         <label class="cursor-pointer group relative">
                             <input type="radio" name="etapa_destino" id="radio-etapa-tecnica"
                                 value="entrevista|Entrevista Técnica / Prueba" checked class="peer sr-only">
@@ -1169,7 +1142,6 @@
                                 </div>
                             </div>
                         </label>
-
                     </div>
                 </div>
 
@@ -1430,87 +1402,165 @@
         </div>
     </div>
 
-    <!-- MODAL DETALLE AVANZADO -->
-    <div id="modal-detalle" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-end z-50">
-        <div class="bg-white h-full max-w-xl w-full p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
-            <div>
-                <div class="flex justify-between items-start border-b border-slate-100 pb-5 mb-5">
-                    <div class="flex items-start gap-3">
-                        <div id="det-avatar"
-                            class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-lg shrink-0">
-                            MV</div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h3 id="det-nombre" class="text-xl font-bold text-slate-900">Nombre</h3>
-                                <span id="det-puesto-badge"
-                                    class="text-xs font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Puesto</span>
-                            </div>
-                            <p class="text-xs text-slate-500 mt-0.5">Postulado vía Apli WhatsApp Bot</p>
+    <!-- ========================================== -->
+    <!-- MODAL DETALLE COMPLETO (CON VISOR DE CV)   -->
+    <!-- ========================================== -->
+    <div id="modal-detalle"
+        class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5 z-50">
+        <div
+            class="bg-white rounded-2xl max-w-6xl w-full h-[92vh] shadow-2xl border border-slate-200/80 flex flex-col lg:flex-row overflow-hidden">
+
+            <!-- PANEL IZQUIERDO: VISOR DE CV ADJUNTADO DESDE TYPEBOT -->
+            <div
+                class="lg:w-7/12 bg-slate-100/90 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col h-64 lg:h-full">
+                <!-- Barra Superior del Visor -->
+                <div
+                    class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <span
+                            class="bg-rose-100 text-rose-700 text-[10px] font-extrabold px-2 py-1 rounded-md shrink-0">CV</span>
+                        <div class="overflow-hidden">
+                            <p id="det-cv-titulo" class="text-xs font-bold text-slate-800 truncate">Currículum del
+                                Candidato</p>
+                            <p id="det-cv-estado" class="text-[10px] text-slate-500 truncate">Captado por Apli Bot</p>
                         </div>
                     </div>
-                    <button onclick="cerrarModalDetalle()"
-                        class="text-slate-400 hover:text-slate-600 text-2xl font-bold">&times;</button>
-                </div>
 
-                <div
-                    class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-100 mb-6">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-semibold text-slate-500 uppercase">Etapa:</span>
-                        <select id="det-select-etapa" onchange="cambiarEtapaDesdeModal(this.value)"
-                            class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg px-2.5 py-1.5 outline-none focus:border-indigo-500 shadow-xs">
-                            <option value="nuevo">Nuevos Postulantes</option>
-                            <option value="entrevista">En Entrevista</option>
-                            <option value="aprobado">Aprobados / Continúan</option>
-                        </select>
-                    </div>
-                    <a id="det-whatsapp-btn" href="#" target="_blank"
-                        class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
-                        <span>📱 WhatsApp</span>
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 mb-6">
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                        <span class="text-[11px] font-semibold text-slate-400 uppercase">Disponibilidad</span>
-                        <p id="det-disponibilidad" class="text-sm font-bold text-slate-800 mt-0.5">-</p>
-                    </div>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                        <span class="text-[11px] font-semibold text-slate-400 uppercase">Teléfono</span>
-                        <p id="det-telefono" class="text-sm font-bold text-slate-800 mt-0.5">-</p>
+                    <div id="det-cv-acciones" class="flex items-center gap-2 shrink-0">
+                        <a id="det-cv-link-externo" href="#" target="_blank"
+                            class="hidden bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+                            <span>↗</span> Abrir CV
+                        </a>
                     </div>
                 </div>
 
-                <div class="mb-6">
-                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">Experiencia Laboral /
-                        Resumen</h4>
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
-                        <p id="det-experiencia" class="text-sm text-slate-700 font-medium leading-relaxed">-</p>
+                <!-- Área de Previsualización del Documento -->
+                <div class="flex-1 p-4 overflow-auto flex items-center justify-center relative">
+                    <iframe id="det-cv-iframe" src=""
+                        class="hidden w-full h-full rounded-xl border border-slate-200 bg-white shadow-xs"></iframe>
+
+                    <div id="det-cv-sin-archivo"
+                        class="text-center max-w-sm p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                            📄
+                        </div>
+                        <h4 id="det-cv-vacio-titulo" class="text-sm font-bold text-slate-800">Sin CV adjunto</h4>
+                        <p id="det-cv-vacio-desc" class="text-xs text-slate-500 mt-1 leading-relaxed">
+                            Este postulante no adjuntó archivo de CV en el cuestionario de WhatsApp. Puedes revisar su
+                            experiencia y respuestas en el panel derecho.
+                        </p>
                     </div>
                 </div>
+            </div>
 
-                <div class="mb-6">
-                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Notas de
-                        Entrevista / Seguimiento RH</label>
-                    <textarea id="det-notas" rows="3"
-                        placeholder="Escribe aquí observaciones, acuerdos salariales u horarios de prueba..."
-                        class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
-                    <button onclick="guardarNotas()"
-                        class="mt-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2 px-3 rounded-lg transition">
-                        Guardar Notas
+            <!-- PANEL DERECHO: EXPEDIENTE Y RESPUESTAS DEL CANDIDATO -->
+            <div class="lg:w-5/12 flex flex-col justify-between flex-1 lg:h-full overflow-hidden bg-white">
+                <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+
+                    <!-- Encabezado Candidato -->
+                    <div class="flex justify-between items-start border-b border-slate-100 pb-4">
+                        <div class="flex items-start gap-3">
+                            <div id="det-avatar"
+                                class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-lg shrink-0">
+                                MV</div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 id="det-nombre" class="text-lg sm:text-xl font-bold text-slate-900">Nombre</h3>
+                                    <span id="det-puesto-badge"
+                                        class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">Puesto</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Postulado vía Apli • Flujo de Encuesta</p>
+                            </div>
+                        </div>
+                        <button onclick="cerrarModalDetalle()"
+                            class="text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none p-1">&times;</button>
+                    </div>
+
+                    <!-- Etapa y Contacto Rápido -->
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">Etapa:</span>
+                            <select id="det-select-etapa" onchange="cambiarEtapaDesdeModal(this.value)"
+                                class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg px-2.5 py-1.5 outline-none focus:border-indigo-500 shadow-2xs">
+                                <option value="nuevo">Nuevos Postulantes</option>
+                                <option value="entrevista">En Entrevista</option>
+                                <option value="aprobado">Aprobados / Continúan</option>
+                            </select>
+                        </div>
+                        <a id="det-whatsapp-btn" href="#" target="_blank"
+                            class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+                            <span>📱 WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Datos Clave del Postulante (Incluye Domicilio / Ubicación de Typebot) -->
+                    <div>
+                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">Datos Clave del
+                            Postulante</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase block">Disponibilidad</span>
+                                <p id="det-disponibilidad" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">-
+                                </p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase block">Teléfono</span>
+                                <p id="det-telefono" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">-</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase block">Domicilio /
+                                    Ubicación</span>
+                                <p id="det-direccion" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">-</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase block">Afinidad
+                                    Perfil</span>
+                                <p id="det-score" class="text-xs sm:text-sm font-bold text-emerald-600 mt-0.5">✨ 85%
+                                    Match</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experiencia Laboral / Respuesta de Encuesta -->
+                    <div>
+                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Experiencia /
+                            Encuesta</h4>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                            <p id="det-experiencia"
+                                class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Notas de Entrevista / Seguimiento RH -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Notas de
+                            Entrevista / Seguimiento RH</label>
+                        <textarea id="det-notas" rows="3"
+                            placeholder="Escribe aquí observaciones, acuerdos salariales u horarios de prueba..."
+                            class="w-full border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
+                        <button onclick="guardarNotas()"
+                            class="mt-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2 px-3.5 rounded-lg transition">
+                            Guardar Notas
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Botones Inferiores Fijos -->
+                <div class="border-t border-slate-100 p-4 sm:px-6 bg-white flex items-center gap-3 shrink-0">
+                    <button onclick="accionBotonModal('descartado')"
+                        class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-2.5 sm:py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                        <span>&times; Descartar / No seguir</span>
+                    </button>
+                    <button onclick="accionBotonModal('siguiente')"
+                        class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 sm:py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-sm">
+                        <span>✓ Continuar proceso</span>
                     </button>
                 </div>
             </div>
 
-            <div class="border-t border-slate-100 pt-4 flex items-center gap-3 mt-4">
-                <button onclick="accionBotonModal('descartado')"
-                    class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
-                    <span>&times; Descartar / No seguir</span>
-                </button>
-                <button onclick="accionBotonModal('siguiente')"
-                    class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
-                    <span>✓ Continuar proceso</span>
-                </button>
-            </div>
         </div>
     </div>
 
@@ -1540,6 +1590,12 @@
                         class="w-full border border-slate-200 rounded-lg p-2.5 outline-none focus:border-indigo-500">
                 </div>
                 <div>
+                    <label class="block font-medium text-slate-700 mb-1">Domicilio (Calle, número y colonia /
+                        C.P.)</label>
+                    <input type="text" id="new-direccion" placeholder="Ej. Av. Universidad 450, Col. Chapultepec"
+                        class="w-full border border-slate-200 rounded-lg p-2.5 outline-none focus:border-indigo-500">
+                </div>
+                <div>
                     <label class="block font-medium text-slate-700 mb-1">Experiencia / Resumen</label>
                     <input type="text" id="new-experiencia" required
                         class="w-full border border-slate-200 rounded-lg p-2.5 outline-none focus:border-indigo-500">
@@ -1560,7 +1616,7 @@
         </div>
     </div>
 
-    <!-- SCRIPTS DE FIREBASE AUTH + FIRESTORE + DRAG & DROP + KPIs + EXPORTAR EXCEL -->
+    <!-- SCRIPTS DE FIREBASE AUTH + FIRESTORE + VISOR CV + DRAG & DROP + KPIs + EXPORTAR -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -1627,7 +1683,6 @@
             const card = event.currentTarget;
             setTimeout(() => card.classList.add("dragging-card"), 0);
 
-            // Mostrar franja rápida de descarte mientras se arrastra
             const zonaDescarte = document.getElementById("zona-drop-descarte");
             if (zonaDescarte && vistaActual === "kanban") {
                 zonaDescarte.classList.remove("hidden");
@@ -1639,7 +1694,6 @@
             event.currentTarget.classList.remove("dragging-card");
             candidatoArrastradoId = null;
 
-            // Ocultar franja de descarte y limpiar resaltados
             const zonaDescarte = document.getElementById("zona-drop-descarte");
             if (zonaDescarte) {
                 zonaDescarte.classList.add("hidden");
@@ -1688,19 +1742,16 @@
             const estatusActual = c.estatus || "nuevo";
             if (estatusActual === estatusDestino) return;
 
-            // 1. Si se suelta en zona de descarte -> abre modal de motivo de descarte
             if (estatusDestino === "descartado") {
                 abrirModalDescarte(id);
                 return;
             }
 
-            // 2. Si se suelta en Entrevista o Aprobados -> abre modal de avance preseleccionando esa columna
             if (estatusDestino === "entrevista" || estatusDestino === "aprobado") {
                 abrirModalAvanzar(id, estatusDestino);
                 return;
             }
 
-            // 3. Si se regresa a Nuevos Postulantes -> actualiza a 'nuevo' en tiempo real
             if (estatusDestino === "nuevo") {
                 await cambiarEstatus(id, "nuevo");
             }
@@ -1784,7 +1835,8 @@
                 const matchTexto = !textoBusqueda ||
                     (c.nombre && c.nombre.toLowerCase().includes(textoBusqueda)) ||
                     (c.puesto && c.puesto.toLowerCase().includes(textoBusqueda)) ||
-                    (c.telefono && c.telefono.includes(textoBusqueda));
+                    (c.telefono && c.telefono.includes(textoBusqueda)) ||
+                    (c.direccion && c.direccion.toLowerCase().includes(textoBusqueda));
 
                 const puestoCand = c.puesto || "General";
                 const matchPuesto = filtroPuestoActual === "Todos" || puestoCand === filtroPuestoActual;
@@ -1829,6 +1881,8 @@
                 "Nombre Completo",
                 "Teléfono",
                 "Puesto / Área",
+                "Domicilio",
+                "CV / Enlace",
                 "Estatus",
                 "Sub-etapa",
                 "Experiencia",
@@ -1848,6 +1902,8 @@
                     escaparCeldaCSV(c.nombre || "Sin nombre"),
                     escaparCeldaCSV(telFormatoExcel),
                     escaparCeldaCSV(c.puesto || "General"),
+                    escaparCeldaCSV(c.direccion || ""),
+                    escaparCeldaCSV(c.cv_url || ""),
                     escaparCeldaCSV(mapaEstatus[c.estatus || "nuevo"] || c.estatus),
                     escaparCeldaCSV(c.sub_etapa || ""),
                     escaparCeldaCSV(c.experiencia || ""),
@@ -2233,7 +2289,8 @@
                 const matchTexto = !textoBusqueda ||
                     (c.nombre && c.nombre.toLowerCase().includes(textoBusqueda)) ||
                     (c.puesto && c.puesto.toLowerCase().includes(textoBusqueda)) ||
-                    (c.telefono && c.telefono.includes(textoBusqueda));
+                    (c.telefono && c.telefono.includes(textoBusqueda)) ||
+                    (c.direccion && c.direccion.toLowerCase().includes(textoBusqueda));
 
                 if (!matchTexto) return;
 
@@ -2286,6 +2343,7 @@
             const colorTag = getColorPuesto(c.puesto);
             const textoBotonContinuar = estatus === 'aprobado' ? '✓ Contratado' : '✓ Continuar';
             const nombreSeguro = (c.nombre || 'este candidato').replace(/'/g, "\\'");
+            const tieneCV = c.cv_url && String(c.cv_url).trim() !== "" && String(c.cv_url).trim() !== "0" && String(c.cv_url).toLowerCase() !== "no adjuntado";
             const atributosDrag = estatus !== 'descartado'
                 ? `draggable="true" ondragstart="iniciarArrastre(event, '${c.id}')" ondragend="finalizarArrastre(event)"`
                 : '';
@@ -2297,6 +2355,7 @@
                             ${c.puesto || 'General'}
                         </span>
                         <div class="flex items-center gap-1.5">
+                            ${tieneCV ? '<span title="Adjuntó CV" class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200/70">CV</span>' : ''}
                             ${c.sub_etapa && estatus !== 'descartado' ? `<span class="text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded border border-indigo-100">${c.sub_etapa}</span>` : ''}
                             ${c.notas_rh ? '<span title="Tiene notas de RH" class="text-xs bg-amber-50 text-amber-600 px-1.5 py-0.5 rounded border border-amber-200">📝</span>' : ''}
                             ${estatus !== 'descartado' ? '<span title="Arrastra para mover de columna" class="text-slate-300 group-hover:text-slate-400 text-xs select-none">⠿</span>' : ''}
@@ -2309,6 +2368,11 @@
                         <a href="https://wa.me/${c.telefono}" target="_blank" class="flex items-center gap-1.5 text-slate-600 hover:text-emerald-600 font-medium">
                             <span>📞</span> ${c.telefono || 'Sin teléfono'}
                         </a>
+                        ${c.direccion ? `
+                            <p class="text-[11px] text-slate-500 truncate flex items-center gap-1">
+                                <span>📍</span> ${c.direccion}
+                            </p>
+                        ` : ''}
                         ${c.cita_fecha && estatus !== 'descartado' ? `
                             <p class="text-[11px] text-indigo-600 font-medium flex items-center gap-1">
                                 <span>📅</span> ${c.cita_fecha} ${c.cita_lugar ? `• ${c.cita_lugar}` : ''}
@@ -2357,7 +2421,6 @@
             `;
         }
 
-        // ELIMINACIÓN DEFINITIVA DE CANDIDATOS
         window.eliminarCandidatoDefinitivo = async (id, nombre) => {
             const confirmar = confirm(`¿Estás seguro de que deseas eliminar permanentemente a "${nombre}" de la base de datos de Apli?\n\nEsta acción no se puede deshacer.`);
             if (!confirmar) return;
@@ -2410,7 +2473,7 @@
             }
         };
 
-        // LÓGICA DEL MODAL DE AVANCE DE ETAPA (Soporta preselección desde Drag & Drop)
+        // LÓGICA DEL MODAL DE AVANCE DE ETAPA
         window.abrirModalAvanzar = (id, columnaForzada = null) => {
             const c = candidatosGlobal.find(item => item.id === id);
             if (!c) return;
@@ -2653,23 +2716,74 @@
             renderizarTablero();
         };
 
+        // ==========================================
+        // MODAL DETALLE COMPLETO (CON VISOR DE CV)
+        // ==========================================
         window.abrirModalDetalle = (id) => {
             const c = candidatosGlobal.find(item => item.id === id);
             if (!c) return;
             candidatoSeleccionadoId = id;
 
-            const partes = (c.nombre || "RH").split(" ");
+            const nombre = c.nombre || "Sin nombre";
+            const partes = nombre.split(" ");
             const iniciales = partes.length > 1 ? partes[0][0] + partes[1][0] : partes[0].substring(0, 2);
-            document.getElementById("det-avatar").textContent = iniciales.toUpperCase();
 
-            document.getElementById("det-nombre").textContent = c.nombre || "Sin nombre";
+            document.getElementById("det-avatar").textContent = iniciales.toUpperCase();
+            document.getElementById("det-nombre").textContent = nombre;
             document.getElementById("det-puesto-badge").textContent = c.puesto || "General";
             document.getElementById("det-whatsapp-btn").href = `https://wa.me/${c.telefono}`;
             document.getElementById("det-disponibilidad").textContent = c.disponibilidad || "Inmediata";
             document.getElementById("det-telefono").textContent = c.telefono || "N/A";
+            document.getElementById("det-direccion").textContent = c.direccion || "No especificada";
             document.getElementById("det-experiencia").textContent = c.experiencia || "No especificada";
             document.getElementById("det-notas").value = c.notas_rh || "";
             document.getElementById("det-select-etapa").value = c.estatus || "nuevo";
+
+            // Calcular afinidad orientativa según datos capturados
+            let score = 78;
+            if (c.experiencia && !String(c.experiencia).toLowerCase().includes("sin experiencia")) score += 10;
+            if (c.cv_url && String(c.cv_url).trim() !== "" && String(c.cv_url).trim() !== "0") score += 6;
+            if (c.direccion && String(c.direccion).trim() !== "") score += 4;
+            document.getElementById("det-score").textContent = `✨ ${Math.min(score, 98)}% Match`;
+
+            // Configurar Visor de CV del panel izquierdo
+            const cvRaw = c.cv_url ? String(c.cv_url).trim() : "";
+            const tieneCV = cvRaw !== "" && cvRaw !== "0" && cvRaw.toLowerCase() !== "no adjuntado";
+
+            const iframeEl = document.getElementById("det-cv-iframe");
+            const sinArchivoEl = document.getElementById("det-cv-sin-archivo");
+            const linkExternoEl = document.getElementById("det-cv-link-externo");
+            const cvTituloEl = document.getElementById("det-cv-titulo");
+            const cvEstadoEl = document.getElementById("det-cv-estado");
+
+            if (tieneCV && (cvRaw.startsWith("http://") || cvRaw.startsWith("https://"))) {
+                cvTituloEl.textContent = `CV_${nombre.replace(/\s+/g, "_")}`;
+                cvEstadoEl.textContent = "Documento adjunto desde Typebot";
+                linkExternoEl.href = cvRaw;
+                linkExternoEl.classList.remove("hidden");
+                linkExternoEl.classList.add("flex");
+
+                iframeEl.src = cvRaw;
+                iframeEl.classList.remove("hidden");
+                sinArchivoEl.classList.add("hidden");
+            } else {
+                iframeEl.src = "";
+                iframeEl.classList.add("hidden");
+                sinArchivoEl.classList.remove("hidden");
+                linkExternoEl.classList.add("hidden");
+                linkExternoEl.classList.remove("flex");
+
+                cvTituloEl.textContent = "Sin archivo de CV";
+                if (tieneCV) {
+                    cvEstadoEl.textContent = `Referencia: ${cvRaw}`;
+                    document.getElementById("det-cv-vacio-titulo").textContent = "Enlace o nota de CV";
+                    document.getElementById("det-cv-vacio-desc").textContent = `El postulante indicó: "${cvRaw}". Revisa sus datos en el panel derecho.`;
+                } else {
+                    cvEstadoEl.textContent = "No adjuntado en encuesta";
+                    document.getElementById("det-cv-vacio-titulo").textContent = "Sin CV adjunto";
+                    document.getElementById("det-cv-vacio-desc").textContent = "Este postulante no adjuntó archivo de CV en el cuestionario de WhatsApp. Puedes revisar su experiencia y respuestas en el panel derecho.";
+                }
+            }
 
             const modal = document.getElementById("modal-detalle");
             modal.classList.remove("hidden");
@@ -2678,6 +2792,7 @@
 
         window.cerrarModalDetalle = () => {
             const modal = document.getElementById("modal-detalle");
+            document.getElementById("det-cv-iframe").src = "";
             modal.classList.add("hidden");
             modal.classList.remove("flex");
         };
@@ -2727,6 +2842,7 @@
                 nombre: document.getElementById("new-nombre").value,
                 telefono: document.getElementById("new-telefono").value,
                 puesto: document.getElementById("new-puesto").value,
+                direccion: document.getElementById("new-direccion").value,
                 experiencia: document.getElementById("new-experiencia").value,
                 disponibilidad: document.getElementById("new-disponibilidad").value,
                 estatus: "nuevo",
