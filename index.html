@@ -60,6 +60,12 @@
             transform: scale(1.01);
         }
 
+        .drop-zone-success-active {
+            border-color: #10b981 !important;
+            background-color: rgba(16, 185, 129, 0.15) !important;
+            transform: scale(1.01);
+        }
+
         /* ==========================================
            REGLAS GLOBALES DE MODO OSCURO
            ========================================== */
@@ -164,7 +170,6 @@
     <div id="pantalla-login" class="flex h-screen w-full bg-white">
         <div class="w-full lg:w-1/2 flex flex-col justify-between p-8 sm:p-12 lg:p-16 overflow-y-auto">
             <div class="flex items-center justify-between">
-                <!-- LOGO APLI RECLUTAMIENTO -->
                 <div class="flex items-center gap-3">
                     <img src="logo-apli.jpg" alt="Apli Reclutamiento" class="h-12 w-auto object-contain rounded-lg"
                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
@@ -296,7 +301,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PANTALLA 2: DASHBOARD KANBAN + AJUSTES -->
+    <!-- PANTALLA 2: DASHBOARD KANBAN + RECLUTADOS  -->
     <!-- ========================================== -->
     <div id="pantalla-dashboard" class="hidden flex h-screen overflow-hidden w-full">
 
@@ -358,6 +363,24 @@
                         </svg>
                         Tablero Kanban
                     </button>
+
+                    <!-- NUEVO APARTADO: TALENTO RECLUTADO / CONTRATADOS (También soporta Drag & Drop) -->
+                    <button onclick="cambiarVista('reclutados')" id="nav-reclutados"
+                        ondragover="permitirSoltarExito(event, this)" ondragleave="salirZonaSoltarExito(this)"
+                        ondrop="soltarEnColumna(event, 'contratado', this)"
+                        class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 font-medium text-sm transition border border-transparent">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z">
+                                </path>
+                            </svg>
+                            Talento Reclutado
+                        </div>
+                        <span id="badge-reclutados"
+                            class="bg-emerald-50 text-emerald-700 font-bold text-xs px-2 py-0.5 rounded-full">0</span>
+                    </button>
+
                     <button onclick="cambiarVista('descartados')" id="nav-descartados"
                         ondragover="permitirSoltarPeligro(event, this)" ondragleave="salirZonaSoltarPeligro(this)"
                         ondrop="soltarEnColumna(event, 'descartado', this)"
@@ -373,6 +396,7 @@
                         <span id="badge-descartados"
                             class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full">0</span>
                     </button>
+
                     <button onclick="cambiarVista('ajustes')" id="nav-ajustes"
                         class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 font-medium text-sm transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -455,11 +479,22 @@
                                     class="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">UTF-8</span>
                             </div>
 
-                            <button type="button" onclick="exportarCandidatosCSV('aprobados')"
+                            <button type="button" onclick="exportarCandidatosCSV('contratados')"
                                 class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center justify-between gap-2 transition">
                                 <div>
+                                    <p class="font-bold text-indigo-600 flex items-center gap-1">🎖️ Solo Talento
+                                        Reclutado</p>
+                                    <p class="text-[11px] text-slate-500">Contratados listos para nómina</p>
+                                </div>
+                                <span id="exp-count-contratados"
+                                    class="bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded-full text-[10px] shrink-0">0</span>
+                            </button>
+
+                            <button type="button" onclick="exportarCandidatosCSV('aprobados')"
+                                class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center justify-between gap-2 transition border-t border-slate-100">
+                                <div>
                                     <p class="font-bold text-emerald-600 flex items-center gap-1">✓ Solo Aprobados</p>
-                                    <p class="text-[11px] text-slate-500">Listos para contratación y nómina</p>
+                                    <p class="text-[11px] text-slate-500">En oferta o por contratar</p>
                                 </div>
                                 <span id="exp-count-aprobados"
                                     class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded-full text-[10px] shrink-0">0</span>
@@ -502,6 +537,7 @@
             </header>
 
             <main class="flex-1 overflow-y-auto p-6">
+                <!-- ENCABEZADO DEL KANBAN / DESCARTADOS -->
                 <div id="encabezado-operativo"
                     class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
@@ -510,7 +546,7 @@
                             <h1 class="text-2xl font-bold text-slate-900" id="titulo-vista">Flujo de Reclutamiento</h1>
                         </div>
                         <p id="subtitulo-vista" class="text-sm text-slate-500 mt-0.5">Arrastra y suelta las tarjetas
-                            entre columnas para avanzar o descartar postulantes en tiempo real.</p>
+                            entre columnas para avanzar, contratar o descartar postulantes en tiempo real.</p>
                     </div>
                     <button id="btn-vaciar-descartados" onclick="vaciarDescartados()"
                         class="hidden self-start md:self-auto bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-4 py-2 rounded-xl text-xs font-semibold transition items-center gap-2 shadow-2xs">
@@ -562,16 +598,19 @@
                     <div
                         class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between gap-3">
                         <div class="overflow-hidden">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Próxima
-                                Entrevista</span>
-                            <p id="kpi-proxima-nombre" class="text-sm font-bold text-slate-900 truncate mt-1">Sin citas
-                                agendadas</p>
-                            <p id="kpi-proxima-horario" class="text-[11px] text-slate-500 truncate mt-0.5">Avanza un
-                                candidato para agendar</p>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Talento
+                                Reclutado</span>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <span id="kpi-total-contratados-kanban"
+                                    class="text-2xl font-extrabold text-slate-900">0</span>
+                                <button type="button" onclick="cambiarVista('reclutados')"
+                                    class="text-[11px] font-bold text-indigo-600 hover:underline">Ver contratados
+                                    &rarr;</button>
+                            </div>
                         </div>
                         <div
-                            class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-lg shrink-0">
-                            📅
+                            class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                            🎖️
                         </div>
                     </div>
 
@@ -592,15 +631,24 @@
                     </div>
                 </div>
 
-                <!-- ZONA RÁPIDA DE DESCARTE (DRAG & DROP) -->
-                <div id="zona-drop-descarte" ondragover="permitirSoltarPeligro(event, this)"
-                    ondragleave="salirZonaSoltarPeligro(this)" ondrop="soltarEnColumna(event, 'descartado', this)"
-                    class="hidden mb-5 p-3.5 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/70 text-rose-600 text-xs font-bold items-center justify-center gap-2 transition-all">
-                    <span>🗑️</span>
-                    <span>Suelta la tarjeta aquí para descartar al candidato y registrar el motivo</span>
+                <!-- ZONAS RÁPIDAS AL ARRASTRAR TARJETA (CONTRATAR O DESCARTAR) -->
+                <div id="zonas-drop-rapidas" class="hidden grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+                    <div id="zona-drop-contratar" ondragover="permitirSoltarExito(event, this)"
+                        ondragleave="salirZonaSoltarExito(this)" ondrop="soltarEnColumna(event, 'contratado', this)"
+                        class="p-3.5 rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-50/80 text-emerald-700 text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                        <span>🎖️</span>
+                        <span>Suelta aquí para mover a Talento Reclutado (Contratado)</span>
+                    </div>
+
+                    <div id="zona-drop-descarte" ondragover="permitirSoltarPeligro(event, this)"
+                        ondragleave="salirZonaSoltarPeligro(this)" ondrop="soltarEnColumna(event, 'descartado', this)"
+                        class="p-3.5 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/70 text-rose-600 text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                        <span>🗑️</span>
+                        <span>Suelta aquí para descartar al candidato</span>
+                    </div>
                 </div>
 
-                <!-- VISTA 1: TABLERO KANBAN CON SOPORTE DRAG & DROP -->
+                <!-- VISTA 1: TABLERO KANBAN -->
                 <div id="vista-kanban" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                     <div id="drop-col-nuevo" ondragover="permitirSoltar(event, this)"
                         ondragleave="salirZonaSoltar(this)" ondrop="soltarEnColumna(event, 'nuevo', this)"
@@ -645,10 +693,275 @@
                     </div>
                 </div>
 
-                <!-- VISTA 2: CANDIDATOS DESCARTADOS -->
+                <!-- ========================================== -->
+                <!-- VISTA 2: TALENTO RECLUTADO / CONTRATADOS   -->
+                <!-- ========================================== -->
+                <div id="vista-reclutados" class="hidden space-y-6 pb-10">
+
+                    <!-- Encabezado Ejecutivo Talento Reclutado -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Talento
+                                    Reclutado</h1>
+                                <span
+                                    class="bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    <span id="rec-badge-header">0 Contratados</span>
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-1">Gestión de ofertas aceptadas, firmas de contrato,
+                                asignación de sede y seguimiento de onboarding.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="exportarCandidatosCSV('contratados')"
+                                class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-2xs transition flex items-center gap-1.5">
+                                <span>📥</span> Exportar reporte
+                            </button>
+                            <button type="button" onclick="abrirModalContratar(null)"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                                <span>👤+</span> Registrar Contratación
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4 Tarjetas KPI de Talento Reclutado -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div
+                            class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between">
+                            <div class="flex items-start justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">TOTAL
+                                    CONTRATADOS</span>
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">🎖️</span>
+                            </div>
+                            <div class="my-2">
+                                <span id="rec-kpi-total" class="text-3xl font-extrabold text-slate-900">0</span>
+                            </div>
+                            <p class="text-xs text-emerald-600 font-semibold">↗ Incorporados desde pipeline Apli</p>
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between">
+                            <div class="flex items-start justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">LISTOS PARA
+                                    INGRESO</span>
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">⏱️</span>
+                            </div>
+                            <div class="my-2 flex items-baseline gap-1.5">
+                                <span id="rec-kpi-listos" class="text-3xl font-extrabold text-slate-900">0</span>
+                                <span class="text-xs text-slate-500 font-medium">expedientes completos</span>
+                            </div>
+                            <p class="text-xs text-emerald-600 font-semibold">✓ Prerrequisitos validados</p>
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+                                <div class="h-full bg-indigo-600 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between">
+                            <div class="flex items-start justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">CONVERSIÓN
+                                    CIERRE</span>
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-sm">🤝</span>
+                            </div>
+                            <div class="my-2">
+                                <span id="rec-kpi-tasa" class="text-3xl font-extrabold text-slate-900">100%</span>
+                            </div>
+                            <p id="rec-kpi-tasa-desc" class="text-xs text-slate-500 font-medium">0 de 0 ofertas
+                                aceptadas</p>
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+                                <div class="h-full bg-teal-400 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between">
+                            <div class="flex items-start justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">EN
+                                    ONBOARDING ACTIVO</span>
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">📋</span>
+                            </div>
+                            <div class="my-2">
+                                <span id="rec-kpi-onboarding" class="text-3xl font-extrabold text-slate-900">0</span>
+                            </div>
+                            <p class="text-xs text-indigo-600 font-semibold">En proceso de inducción y firma</p>
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+                                <div class="h-full bg-indigo-500 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Filtros y Selector Tabla / Mosaico -->
+                    <div
+                        class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                            <div class="relative w-full sm:w-64">
+                                <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+                                <input type="text" id="rec-buscador" oninput="renderizarTalentoReclutado()"
+                                    placeholder="Buscar por candidato, puesto o sede..."
+                                    class="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:bg-white focus:border-indigo-500">
+                            </div>
+
+                            <select id="rec-filtro-area" onchange="renderizarTalentoReclutado()"
+                                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 outline-none focus:border-indigo-500">
+                                <option value="Todas">Área: Todas</option>
+                            </select>
+
+                            <select id="rec-filtro-fase" onchange="renderizarTalentoReclutado()"
+                                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 outline-none focus:border-indigo-500">
+                                <option value="Todas">Fase: Todas las fases</option>
+                                <option value="Listo para Ingreso">Listo para Ingreso</option>
+                                <option value="En Onboarding">En Onboarding</option>
+                                <option value="Firma de Contrato">Firma de Contrato</option>
+                                <option value="Activo">Activo en Sede</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <span id="rec-conteo-mostrando" class="text-xs text-slate-500">Mostrando 0
+                                contrataciones</span>
+                            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/70">
+                                <button type="button" id="btn-modo-tabla" onclick="cambiarModoVistaReclutados('tabla')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-600 shadow-2xs transition flex items-center gap-1">
+                                    <span>☰</span> Tabla
+                                </button>
+                                <button type="button" id="btn-modo-mosaico"
+                                    onclick="cambiarModoVistaReclutados('mosaico')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1">
+                                    <span>⊞</span> Mosaico
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTENEDOR TABLA DE CONTRATADOS -->
+                    <div id="rec-contenedor-tabla"
+                        class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr
+                                    class="border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+                                    <th class="py-3.5 px-5">Candidato Seleccionado</th>
+                                    <th class="py-3.5 px-4">Puesto & Departamento</th>
+                                    <th class="py-3.5 px-4">Sede / Destino</th>
+                                    <th class="py-3.5 px-4">Condiciones</th>
+                                    <th class="py-3.5 px-4">Fecha Incorporación</th>
+                                    <th class="py-3.5 px-5 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rec-tabla-body" class="divide-y divide-slate-100 text-xs"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- CONTENEDOR MOSAICO DE CONTRATADOS -->
+                    <div id="rec-contenedor-mosaico"
+                        class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                    <!-- SECCIÓN INFERIOR: INCORPORACIONES CLAVE & ESTADO LEGAL -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Incorporaciones Clave / Onboarding -->
+                        <div
+                            class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                                        🏢
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Incorporaciones Clave
+                                            y Checklist de Ingreso</h3>
+                                        <p class="text-xs text-slate-500">Verifica prerrequisitos operativos antes del
+                                            primer turno.</p>
+                                    </div>
+                                </div>
+                                <span
+                                    class="bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-[11px] font-bold px-2.5 py-1 rounded-full">Prioridad
+                                    Alta</span>
+                            </div>
+
+                            <div id="rec-lista-incorporaciones" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                        </div>
+
+                        <!-- Estado Legal & Firma -->
+                        <div
+                            class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-5">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
+                                        🛡️
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Estado Legal & Firma
+                                        </h3>
+                                        <p class="text-xs text-slate-500">Cumplimiento documental de ingresos</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div
+                                        class="bg-slate-50/80 border border-slate-200/70 rounded-xl p-3 flex items-center justify-between">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="text-indigo-600">🪪</span>
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">Expedientes Completos</p>
+                                                <p id="rec-legal-exp" class="text-[11px] text-slate-500">0 procesados a
+                                                    tiempo</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-extrabold text-indigo-600">100%</span>
+                                    </div>
+
+                                    <div
+                                        class="bg-slate-50/80 border border-slate-200/70 rounded-xl p-3 flex items-center justify-between">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="text-emerald-600">✍️</span>
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">Firma de Contratos</p>
+                                                <p id="rec-legal-contratos" class="text-[11px] text-slate-500">0
+                                                    pendientes de firma</p>
+                                            </div>
+                                        </div>
+                                        <span id="rec-legal-pct"
+                                            class="text-xs font-extrabold text-emerald-600">100%</span>
+                                    </div>
+
+                                    <div
+                                        class="bg-slate-50/80 border border-slate-200/70 rounded-xl p-3 flex items-center justify-between">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="text-sky-600">📋</span>
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">Inducción y Dotación</p>
+                                                <p class="text-[11px] text-slate-500">Uniforme y accesos asignados</p>
+                                            </div>
+                                        </div>
+                                        <span id="rec-legal-induccion"
+                                            class="text-xs font-extrabold text-sky-600">0/0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="exportarCandidatosCSV('contratados')"
+                                class="mt-5 w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                                <span>📄</span> Descargar Auditoría de Ingresos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA 3: CANDIDATOS DESCARTADOS -->
                 <div id="vista-descartados" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-                <!-- VISTA 3: AJUSTES Y CUENTA -->
+                <!-- VISTA 4: AJUSTES Y CUENTA -->
                 <div id="vista-ajustes" class="hidden max-w-5xl mx-auto space-y-6 pb-12">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
@@ -1020,6 +1333,103 @@
                     </div>
                 </div>
             </main>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL FORMALIZAR CONTRATACIÓN (RECLUTADO)  -->
+    <!-- ========================================== -->
+    <div id="modal-contratar"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-[60]">
+        <div
+            class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200/70 flex items-center justify-center text-xl shrink-0">
+                        🎖️
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block">ALTA DE
+                            NUEVO INGRESO · APLI</span>
+                        <h3 class="text-lg font-bold text-slate-900" id="cont-modal-titulo">Mover a Talento Reclutado
+                        </h3>
+                    </div>
+                </div>
+                <button type="button" onclick="cerrarModalContratar()"
+                    class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold">&times;</button>
+            </div>
+
+            <form id="form-contratar" class="space-y-4 text-xs sm:text-sm">
+                <!-- Selector si se abre desde "+ Registrar Contratación" sin candidato previo -->
+                <div id="cont-selector-wrapper">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Candidato aprobado a contratar *</label>
+                    <select id="cont-candidato-select" required
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold text-slate-800 outline-none focus:border-indigo-600"></select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Sede / Sucursal destino *</label>
+                        <input type="text" id="cont-sede" required placeholder="Ej. Sucursal Valle, Sede Central"
+                            value="Sede Central"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs outline-none focus:bg-white focus:border-indigo-600">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Fecha de incorporación *</label>
+                        <input type="text" id="cont-fecha" required placeholder="Ej. Lunes 1 Dic, 08:30 AM"
+                            value="Próximo Lunes, 09:00 AM"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs outline-none focus:bg-white focus:border-indigo-600">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Condiciones / Esquema</label>
+                        <input type="text" id="cont-condiciones" placeholder="Ej. Tiempo completo • Planta"
+                            value="Tiempo completo • Contrato base"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs outline-none focus:bg-white focus:border-indigo-600">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Fase de Onboarding</label>
+                        <select id="cont-fase"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold text-slate-800 outline-none focus:border-indigo-600">
+                            <option value="Listo para Ingreso">Listo para Ingreso</option>
+                            <option value="En Onboarding">En Onboarding</option>
+                            <option value="Firma de Contrato">Firma de Contrato</option>
+                            <option value="Activo">Activo en Sede</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-3.5 space-y-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Checklist de
+                        Prerrequisitos</span>
+                    <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="cont-check-uniforme" checked
+                            class="w-4 h-4 rounded text-emerald-600">
+                        <span>Uniforme y herramientas de área asignados</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="cont-check-contrato" checked
+                            class="w-4 h-4 rounded text-emerald-600">
+                        <span>Documentación y contrato validados</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="cerrarModalContratar()"
+                        class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="btn-confirmar-contratar"
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl text-xs shadow-sm transition flex items-center gap-1.5">
+                        <span>✓ Confirmar e integrar a Reclutados</span>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1410,10 +1820,9 @@
         <div
             class="bg-white rounded-2xl max-w-6xl w-full h-[92vh] shadow-2xl border border-slate-200/80 flex flex-col lg:flex-row overflow-hidden">
 
-            <!-- PANEL IZQUIERDO: VISOR DE CV ADJUNTADO DESDE TYPEBOT -->
+            <!-- PANEL IZQUIERDO: VISOR DE CV -->
             <div
                 class="lg:w-7/12 bg-slate-100/90 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col h-64 lg:h-full">
-                <!-- Barra Superior del Visor -->
                 <div
                     class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-2 shrink-0">
                     <div class="flex items-center gap-2.5 overflow-hidden">
@@ -1434,7 +1843,6 @@
                     </div>
                 </div>
 
-                <!-- Área de Previsualización del Documento -->
                 <div class="flex-1 p-4 overflow-auto flex items-center justify-center relative">
                     <iframe id="det-cv-iframe" src=""
                         class="hidden w-full h-full rounded-xl border border-slate-200 bg-white shadow-xs"></iframe>
@@ -1454,11 +1862,10 @@
                 </div>
             </div>
 
-            <!-- PANEL DERECHO: EXPEDIENTE Y RESPUESTAS DEL CANDIDATO -->
+            <!-- PANEL DERECHO: EXPEDIENTE Y RESPUESTAS -->
             <div class="lg:w-5/12 flex flex-col justify-between flex-1 lg:h-full overflow-hidden bg-white">
                 <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
 
-                    <!-- Encabezado Candidato -->
                     <div class="flex justify-between items-start border-b border-slate-100 pb-4">
                         <div class="flex items-start gap-3">
                             <div id="det-avatar"
@@ -1477,7 +1884,6 @@
                             class="text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none p-1">&times;</button>
                     </div>
 
-                    <!-- Etapa y Contacto Rápido -->
                     <div
                         class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
                         <div class="flex items-center gap-2">
@@ -1487,6 +1893,7 @@
                                 <option value="nuevo">Nuevos Postulantes</option>
                                 <option value="entrevista">En Entrevista</option>
                                 <option value="aprobado">Aprobados / Continúan</option>
+                                <option value="contratado">Talento Reclutado (Contratado)</option>
                             </select>
                         </div>
                         <a id="det-whatsapp-btn" href="#" target="_blank"
@@ -1495,7 +1902,6 @@
                         </a>
                     </div>
 
-                    <!-- Datos Clave del Postulante (Incluye Domicilio / Ubicación de Typebot) -->
                     <div>
                         <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">Datos Clave del
                             Postulante</h4>
@@ -1523,7 +1929,6 @@
                         </div>
                     </div>
 
-                    <!-- Experiencia Laboral / Respuesta de Encuesta -->
                     <div>
                         <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Experiencia /
                             Encuesta</h4>
@@ -1533,7 +1938,6 @@
                         </div>
                     </div>
 
-                    <!-- Notas de Entrevista / Seguimiento RH -->
                     <div>
                         <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Notas de
                             Entrevista / Seguimiento RH</label>
@@ -1548,13 +1952,12 @@
 
                 </div>
 
-                <!-- Botones Inferiores Fijos -->
                 <div class="border-t border-slate-100 p-4 sm:px-6 bg-white flex items-center gap-3 shrink-0">
                     <button onclick="accionBotonModal('descartado')"
                         class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-2.5 sm:py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
                         <span>&times; Descartar / No seguir</span>
                     </button>
-                    <button onclick="accionBotonModal('siguiente')"
+                    <button id="det-btn-siguiente" onclick="accionBotonModal('siguiente')"
                         class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 sm:py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-sm">
                         <span>✓ Continuar proceso</span>
                     </button>
@@ -1616,13 +2019,12 @@
         </div>
     </div>
 
-    <!-- SCRIPTS DE FIREBASE AUTH + FIRESTORE + VISOR CV + DRAG & DROP + KPIs + EXPORTAR -->
+    <!-- SCRIPTS DE FIREBASE AUTH + FIRESTORE + TALENTO RECLUTADO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, onSnapshot, doc, updateDoc, addDoc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // CREDENCIALES DE TU PROYECTO FIREBASE
         const firebaseConfig = {
             apiKey: "AIzaSyBO6dnSHGTAiebPD-ZPVafMgEkWEjCo780",
             authDomain: "rh-whatsapp-bot.firebaseapp.com",
@@ -1641,9 +2043,11 @@
         let filtroPuestoActual = "Todos";
         let textoBusqueda = "";
         let vistaActual = "kanban";
+        let modoVistaReclutados = "tabla";
         let candidatoSeleccionadoId = null;
         let candidatoDescarteId = null;
         let candidatoAvanzarId = null;
+        let candidatoContratarId = null;
         let candidatoArrastradoId = null;
         let usuarioActualNombre = "RH";
         let usuarioActualEmail = "";
@@ -1683,10 +2087,10 @@
             const card = event.currentTarget;
             setTimeout(() => card.classList.add("dragging-card"), 0);
 
-            const zonaDescarte = document.getElementById("zona-drop-descarte");
-            if (zonaDescarte && vistaActual === "kanban") {
-                zonaDescarte.classList.remove("hidden");
-                zonaDescarte.classList.add("flex");
+            const zonasRapidas = document.getElementById("zonas-drop-rapidas");
+            if (zonasRapidas && vistaActual === "kanban") {
+                zonasRapidas.classList.remove("hidden");
+                zonasRapidas.classList.add("grid");
             }
         };
 
@@ -1694,13 +2098,14 @@
             event.currentTarget.classList.remove("dragging-card");
             candidatoArrastradoId = null;
 
-            const zonaDescarte = document.getElementById("zona-drop-descarte");
-            if (zonaDescarte) {
-                zonaDescarte.classList.add("hidden");
-                zonaDescarte.classList.remove("flex", "drop-zone-danger-active");
+            const zonasRapidas = document.getElementById("zonas-drop-rapidas");
+            if (zonasRapidas) {
+                zonasRapidas.classList.add("hidden");
+                zonasRapidas.classList.remove("grid");
             }
-            document.querySelectorAll(".drop-zone-active").forEach(el => el.classList.remove("drop-zone-active"));
-            document.querySelectorAll(".drop-zone-danger-active").forEach(el => el.classList.remove("drop-zone-danger-active"));
+            document.querySelectorAll(".drop-zone-active, .drop-zone-danger-active, .drop-zone-success-active").forEach(el => {
+                el.classList.remove("drop-zone-active", "drop-zone-danger-active", "drop-zone-success-active");
+            });
         };
 
         window.permitirSoltar = (event, elementoColumna) => {
@@ -1723,14 +2128,24 @@
             elemento.classList.remove("drop-zone-danger-active");
         };
 
+        window.permitirSoltarExito = (event, elemento) => {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "move";
+            elemento.classList.add("drop-zone-success-active");
+        };
+
+        window.salirZonaSoltarExito = (elemento) => {
+            elemento.classList.remove("drop-zone-success-active");
+        };
+
         window.soltarEnColumna = async (event, estatusDestino, elementoColumna) => {
             event.preventDefault();
-            elementoColumna.classList.remove("drop-zone-active", "drop-zone-danger-active");
+            elementoColumna.classList.remove("drop-zone-active", "drop-zone-danger-active", "drop-zone-success-active");
 
-            const zonaDescarte = document.getElementById("zona-drop-descarte");
-            if (zonaDescarte) {
-                zonaDescarte.classList.add("hidden");
-                zonaDescarte.classList.remove("flex", "drop-zone-danger-active");
+            const zonasRapidas = document.getElementById("zonas-drop-rapidas");
+            if (zonasRapidas) {
+                zonasRapidas.classList.add("hidden");
+                zonasRapidas.classList.remove("grid");
             }
 
             const id = event.dataTransfer.getData("text/plain") || candidatoArrastradoId;
@@ -1741,6 +2156,11 @@
 
             const estatusActual = c.estatus || "nuevo";
             if (estatusActual === estatusDestino) return;
+
+            if (estatusDestino === "contratado") {
+                abrirModalContratar(id);
+                return;
+            }
 
             if (estatusDestino === "descartado") {
                 abrirModalDescarte(id);
@@ -1762,9 +2182,10 @@
         // ==========================================
         function actualizarKPIs() {
             const total = candidatosGlobal.length;
-            const activos = candidatosGlobal.filter(c => c.estatus !== 'descartado');
+            const activos = candidatosGlobal.filter(c => c.estatus !== 'descartado' && c.estatus !== 'contratado');
             const enEntrevista = candidatosGlobal.filter(c => c.estatus === 'entrevista');
             const aprobados = candidatosGlobal.filter(c => c.estatus === 'aprobado');
+            const contratados = candidatosGlobal.filter(c => c.estatus === 'contratado');
             const descartados = candidatosGlobal.filter(c => c.estatus === 'descartado');
 
             const elActivos = document.getElementById("kpi-total-activos");
@@ -1772,23 +2193,15 @@
             if (elActivos) elActivos.textContent = activos.length;
             if (elDetAprob) elDetAprob.textContent = `${aprobados.length} aprobados`;
 
-            const avanzados = enEntrevista.length + aprobados.length;
+            const avanzados = enEntrevista.length + aprobados.length + contratados.length;
             const tasa = total > 0 ? Math.round((avanzados / total) * 100) : 0;
             const elTasa = document.getElementById("kpi-tasa-avance");
             const elContEnt = document.getElementById("kpi-conteo-entrevistas");
             if (elTasa) elTasa.textContent = `${tasa}%`;
             if (elContEnt) elContEnt.textContent = `${enEntrevista.length} en entrevista`;
 
-            const conCita = activos.find(c => c.cita_fecha && String(c.cita_fecha).trim() !== "");
-            const elProxNom = document.getElementById("kpi-proxima-nombre");
-            const elProxHor = document.getElementById("kpi-proxima-horario");
-            if (conCita) {
-                if (elProxNom) elProxNom.textContent = conCita.nombre || "Candidato";
-                if (elProxHor) elProxHor.textContent = `${conCita.cita_fecha}${conCita.cita_lugar ? ` • ${conCita.cita_lugar}` : ''}`;
-            } else {
-                if (elProxNom) elProxNom.textContent = "Sin citas agendadas";
-                if (elProxHor) elProxHor.textContent = "Avanza un candidato para agendar";
-            }
+            const elContratadosKpi = document.getElementById("kpi-total-contratados-kanban");
+            if (elContratadosKpi) elContratadosKpi.textContent = contratados.length;
 
             const elMotivoTop = document.getElementById("kpi-motivo-top");
             const elMotivoCount = document.getElementById("kpi-motivo-count");
@@ -1841,6 +2254,9 @@
                 const puestoCand = c.puesto || "General";
                 const matchPuesto = filtroPuestoActual === "Todos" || puestoCand === filtroPuestoActual;
 
+                if (modo === "contratados") {
+                    return c.estatus === "contratado" && matchTexto && matchPuesto;
+                }
                 if (modo === "aprobados") {
                     return c.estatus === "aprobado" && matchTexto && matchPuesto;
                 }
@@ -1848,7 +2264,10 @@
                     if (vistaActual === "descartados") {
                         return c.estatus === "descartado" && matchTexto;
                     }
-                    return c.estatus !== "descartado" && matchTexto && matchPuesto;
+                    if (vistaActual === "reclutados") {
+                        return c.estatus === "contratado" && matchTexto;
+                    }
+                    return c.estatus !== "descartado" && c.estatus !== "contratado" && matchTexto && matchPuesto;
                 }
                 return true;
             });
@@ -1873,7 +2292,8 @@
             const mapaEstatus = {
                 nuevo: "Nuevo Postulante",
                 entrevista: "En Entrevista",
-                aprobado: "Aprobado / Contratación",
+                aprobado: "Aprobado / En Oferta",
+                contratado: "Talento Reclutado (Contratado)",
                 descartado: "No Continúa"
             };
 
@@ -1881,17 +2301,16 @@
                 "Nombre Completo",
                 "Teléfono",
                 "Puesto / Área",
-                "Domicilio",
-                "CV / Enlace",
                 "Estatus",
-                "Sub-etapa",
+                "Sede Contratación",
+                "Fecha Incorporación",
+                "Condiciones",
+                "Fase Onboarding",
+                "Domicilio",
                 "Experiencia",
                 "Disponibilidad",
-                "Evaluador Asignado",
-                "Fecha de Cita",
-                "Sede / Lugar",
-                "Notas RH",
-                "Motivo de Descarte"
+                "CV / Enlace",
+                "Notas RH"
             ];
 
             const filas = lista.map(c => {
@@ -1902,17 +2321,16 @@
                     escaparCeldaCSV(c.nombre || "Sin nombre"),
                     escaparCeldaCSV(telFormatoExcel),
                     escaparCeldaCSV(c.puesto || "General"),
-                    escaparCeldaCSV(c.direccion || ""),
-                    escaparCeldaCSV(c.cv_url || ""),
                     escaparCeldaCSV(mapaEstatus[c.estatus || "nuevo"] || c.estatus),
-                    escaparCeldaCSV(c.sub_etapa || ""),
+                    escaparCeldaCSV(c.sede_contratacion || c.cita_lugar || ""),
+                    escaparCeldaCSV(c.fecha_incorporacion || ""),
+                    escaparCeldaCSV(c.condiciones_contrato || ""),
+                    escaparCeldaCSV(c.fase_onboarding || ""),
+                    escaparCeldaCSV(c.direccion || ""),
                     escaparCeldaCSV(c.experiencia || ""),
                     escaparCeldaCSV(c.disponibilidad || ""),
-                    escaparCeldaCSV(c.evaluador_asignado || ""),
-                    escaparCeldaCSV(c.cita_fecha || ""),
-                    escaparCeldaCSV(c.cita_lugar || ""),
-                    escaparCeldaCSV(c.notas_rh || ""),
-                    escaparCeldaCSV(c.motivo_descarte || "")
+                    escaparCeldaCSV(c.cv_url || ""),
+                    escaparCeldaCSV(c.notas_rh || "")
                 ].join(",");
             });
 
@@ -1921,7 +2339,7 @@
             const url = URL.createObjectURL(blob);
 
             const fechaHoy = new Date().toISOString().split("T")[0];
-            const etiquetaArchivo = modo === "aprobados" ? "Aprobados_Nomina" : (modo === "filtrados" ? "Filtrados" : "Base_Completa");
+            const etiquetaArchivo = modo === "contratados" ? "Talento_Reclutado_Nomina" : (modo === "aprobados" ? "Aprobados" : (modo === "filtrados" ? "Filtrados" : "Base_Completa"));
 
             const enlace = document.createElement("a");
             enlace.href = url;
@@ -1932,7 +2350,7 @@
             URL.revokeObjectURL(url);
         };
 
-        // Áreas por defecto para la sección de Ajustes
+        // Áreas por defecto
         let areasConfig = [
             { nombre: "Cocina", codigo: "#F97316", icono: "🍴", bgIcono: "bg-orange-100 text-orange-600", badgeBg: "bg-orange-50 text-orange-600", activa: true },
             { nombre: "Oficina", codigo: "#3B82F6", icono: "💼", bgIcono: "bg-blue-100 text-blue-600", badgeBg: "bg-blue-50 text-blue-600", activa: true },
@@ -2091,7 +2509,7 @@
             const grid = document.getElementById("grid-areas-config");
             if (!grid) return;
 
-            const activos = candidatosGlobal.filter(c => c.estatus !== 'descartado');
+            const activos = candidatosGlobal.filter(c => c.estatus !== 'descartado' && c.estatus !== 'contratado');
             let totalActivas = 0;
             let html = "";
 
@@ -2227,6 +2645,7 @@
                 });
                 renderizarFiltros();
                 renderizarTablero();
+                renderizarTalentoReclutado();
                 renderizarAreasAjustes();
             });
         }
@@ -2247,7 +2666,7 @@
 
         function renderizarFiltros() {
             const contenedor = document.getElementById("filtros-puestos");
-            const activos = candidatosGlobal.filter(c => c.estatus !== 'descartado');
+            const activos = candidatosGlobal.filter(c => c.estatus !== 'descartado' && c.estatus !== 'contratado');
             const conteoPuestos = {};
             activos.forEach(c => {
                 const p = c.puesto || "General";
@@ -2283,9 +2702,14 @@
             colAprobado.innerHTML = "";
             vistaDescartados.innerHTML = "";
 
-            let cNuevo = 0, cEntrevista = 0, cAprobado = 0, cDescartado = 0;
+            let cNuevo = 0, cEntrevista = 0, cAprobado = 0, cDescartado = 0, cContratado = 0;
 
             candidatosGlobal.forEach(c => {
+                if (c.estatus === 'contratado') {
+                    cContratado++;
+                    return;
+                }
+
                 const matchTexto = !textoBusqueda ||
                     (c.nombre && c.nombre.toLowerCase().includes(textoBusqueda)) ||
                     (c.puesto && c.puesto.toLowerCase().includes(textoBusqueda)) ||
@@ -2328,10 +2752,13 @@
             document.getElementById("count-entrevista").textContent = cEntrevista;
             document.getElementById("count-aprobado").textContent = cAprobado;
             document.getElementById("badge-descartados").textContent = cDescartado;
+            document.getElementById("badge-reclutados").textContent = cContratado;
 
+            const expContratados = document.getElementById("exp-count-contratados");
             const expAprobados = document.getElementById("exp-count-aprobados");
             const expFiltrados = document.getElementById("exp-count-filtrados");
             const expTodos = document.getElementById("exp-count-todos");
+            if (expContratados) expContratados.textContent = filtrarCandidatosPorModo("contratados").length;
             if (expAprobados) expAprobados.textContent = filtrarCandidatosPorModo("aprobados").length;
             if (expFiltrados) expFiltrados.textContent = filtrarCandidatosPorModo("filtrados").length;
             if (expTodos) expTodos.textContent = candidatosGlobal.length;
@@ -2341,7 +2768,9 @@
 
         function crearTarjetaHTML(c, estatus) {
             const colorTag = getColorPuesto(c.puesto);
-            const textoBotonContinuar = estatus === 'aprobado' ? '✓ Contratado' : '✓ Continuar';
+            const esAprobado = estatus === 'aprobado';
+            const textoBotonContinuar = esAprobado ? '🎖️ Contratar' : '✓ Continuar';
+            const accionBotonContinuar = esAprobado ? `abrirModalContratar('${c.id}')` : `abrirModalAvanzar('${c.id}')`;
             const nombreSeguro = (c.nombre || 'este candidato').replace(/'/g, "\\'");
             const tieneCV = c.cv_url && String(c.cv_url).trim() !== "" && String(c.cv_url).trim() !== "0" && String(c.cv_url).toLowerCase() !== "no adjuntado";
             const atributosDrag = estatus !== 'descartado'
@@ -2400,7 +2829,7 @@
 
                     ${estatus !== 'descartado' ? `
                         <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
-                            <button onclick="abrirModalAvanzar('${c.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-3 rounded-lg transition text-center">
+                            <button onclick="${accionBotonContinuar}" class="${esAprobado ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white text-xs font-semibold py-2 px-3 rounded-lg transition text-center">
                                 ${textoBotonContinuar}
                             </button>
                             <button onclick="abrirModalDescarte('${c.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold py-2 px-3 rounded-lg transition text-center">
@@ -2419,6 +2848,309 @@
                     `}
                 </div>
             `;
+        }
+
+        // ==========================================
+        // VISTA Y MODAL DE TALENTO RECLUTADO
+        // ==========================================
+        window.abrirModalContratar = (id = null) => {
+            candidatoContratarId = id;
+            const selectorWrapper = document.getElementById("cont-selector-wrapper");
+            const selectEl = document.getElementById("cont-candidato-select");
+            const tituloEl = document.getElementById("cont-modal-titulo");
+
+            // Llenar selector con candidatos activos
+            const candidatosDisponibles = candidatosGlobal.filter(c => c.estatus !== 'contratado' && c.estatus !== 'descartado');
+            selectEl.innerHTML = "";
+            candidatosDisponibles.forEach(c => {
+                const opt = document.createElement("option");
+                opt.value = c.id;
+                opt.textContent = `${c.nombre || 'Sin nombre'} (${c.puesto || 'General'})`;
+                selectEl.appendChild(opt);
+            });
+
+            if (id) {
+                const c = candidatosGlobal.find(item => item.id === id);
+                if (!c) return;
+                selectorWrapper.classList.add("hidden");
+                selectEl.required = false;
+                tituloEl.textContent = `Contratar a ${c.nombre || 'Candidato'}`;
+                document.getElementById("cont-sede").value = c.sede_contratacion || c.cita_lugar || "Sede Central";
+                document.getElementById("cont-fecha").value = c.fecha_incorporacion || "Próximo Lunes, 09:00 AM";
+                document.getElementById("cont-condiciones").value = c.condiciones_contrato || "Tiempo completo • Contrato base";
+                document.getElementById("cont-fase").value = c.fase_onboarding || "Listo para Ingreso";
+            } else {
+                if (candidatosDisponibles.length === 0) {
+                    alert("No hay candidatos activos en el tablero para registrar contratación. Añade uno o aprueba un postulante primero.");
+                    return;
+                }
+                selectorWrapper.classList.remove("hidden");
+                selectEl.required = true;
+                tituloEl.textContent = "Registrar Nueva Contratación";
+            }
+
+            const modal = document.getElementById("modal-contratar");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        };
+
+        window.cerrarModalContratar = () => {
+            const modal = document.getElementById("modal-contratar");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            candidatoContratarId = null;
+        };
+
+        document.getElementById("form-contratar").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const targetId = candidatoContratarId || document.getElementById("cont-candidato-select").value;
+            if (!targetId) return;
+
+            const btn = document.getElementById("btn-confirmar-contratar");
+            btn.disabled = true;
+            btn.textContent = "Guardando alta...";
+
+            try {
+                await updateDoc(doc(db, "candidatos", targetId), {
+                    estatus: "contratado",
+                    sede_contratacion: document.getElementById("cont-sede").value,
+                    fecha_incorporacion: document.getElementById("cont-fecha").value,
+                    condiciones_contrato: document.getElementById("cont-condiciones").value,
+                    fase_onboarding: document.getElementById("cont-fase").value,
+                    check_uniforme: document.getElementById("cont-check-uniforme").checked,
+                    check_contrato: document.getElementById("cont-check-contrato").checked,
+                    fecha_contratacion: new Date().toISOString(),
+                    actualizado_por: usuarioActualNombre
+                });
+                cerrarModalContratar();
+                cerrarModalDetalle();
+            } catch (err) {
+                alert("Hubo un error al registrar la contratación.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>✓ Confirmar e integrar a Reclutados</span>';
+            }
+        });
+
+        window.cambiarModoVistaReclutados = (modo) => {
+            modoVistaReclutados = modo;
+            const btnTabla = document.getElementById("btn-modo-tabla");
+            const btnMosaico = document.getElementById("btn-modo-mosaico");
+            const contTabla = document.getElementById("rec-contenedor-tabla");
+            const contMosaico = document.getElementById("rec-contenedor-mosaico");
+
+            if (modo === "tabla") {
+                btnTabla.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-600 shadow-2xs transition flex items-center gap-1";
+                btnMosaico.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1";
+                contTabla.classList.remove("hidden");
+                contMosaico.classList.add("hidden");
+            } else {
+                btnMosaico.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-600 shadow-2xs transition flex items-center gap-1";
+                btnTabla.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1";
+                contMosaico.classList.remove("hidden");
+                contTabla.classList.add("hidden");
+            }
+        };
+
+        function renderizarTalentoReclutado() {
+            const contratados = candidatosGlobal.filter(c => c.estatus === 'contratado');
+            const aprobadosPendientes = candidatosGlobal.filter(c => c.estatus === 'aprobado');
+
+            // Actualizar KPIs de Talento Reclutado
+            const listos = contratados.filter(c => (c.fase_onboarding || "Listo para Ingreso") === "Listo para Ingreso").length;
+            const enOnboarding = contratados.filter(c => c.fase_onboarding === "En Onboarding" || c.fase_onboarding === "Firma de Contrato").length;
+            const totalOfertas = contratados.length + aprobadosPendientes.length;
+            const tasaCierre = totalOfertas > 0 ? Math.round((contratados.length / totalOfertas) * 100) : 100;
+
+            document.getElementById("rec-badge-header").textContent = `${contratados.length} Contratados`;
+            document.getElementById("rec-kpi-total").textContent = contratados.length;
+            document.getElementById("rec-kpi-listos").textContent = listos;
+            document.getElementById("rec-kpi-tasa").textContent = `${tasaCierre}%`;
+            document.getElementById("rec-kpi-tasa-desc").textContent = `${contratados.length} de ${totalOfertas} ofertas formalizadas`;
+            document.getElementById("rec-kpi-onboarding").textContent = enOnboarding;
+
+            // Actualizar estado legal y auditoría inferior
+            const conContrato = contratados.filter(c => c.check_contrato !== false).length;
+            const pendientesFirma = contratados.length - conContrato;
+            const pctContrato = contratados.length > 0 ? Math.round((conContrato / contratados.length) * 100) : 100;
+            document.getElementById("rec-legal-exp").textContent = `${contratados.length} procesados a tiempo`;
+            document.getElementById("rec-legal-contratos").textContent = `${pendientesFirma} pendientes de firma`;
+            document.getElementById("rec-legal-pct").textContent = `${pctContrato}%`;
+            document.getElementById("rec-legal-induccion").textContent = `${conContrato}/${contratados.length}`;
+
+            // Poblar filtro de áreas
+            const selectArea = document.getElementById("rec-filtro-area");
+            const areaSeleccionada = selectArea.value || "Todas";
+            const areasUnicas = [...new Set(contratados.map(c => c.puesto || "General"))];
+            selectArea.innerHTML = `<option value="Todas">Área: Todas</option>`;
+            areasUnicas.forEach(a => {
+                const opt = document.createElement("option");
+                opt.value = a;
+                opt.textContent = `Área: ${a}`;
+                selectArea.appendChild(opt);
+            });
+            selectArea.value = areasUnicas.includes(areaSeleccionada) ? areaSeleccionada : "Todas";
+
+            // Filtrar lista de contratados
+            const q = (document.getElementById("rec-buscador")?.value || "").toLowerCase();
+            const faseFiltro = document.getElementById("rec-filtro-fase")?.value || "Todas";
+
+            const filtrados = contratados.filter(c => {
+                const matchQ = !q ||
+                    (c.nombre && c.nombre.toLowerCase().includes(q)) ||
+                    (c.puesto && c.puesto.toLowerCase().includes(q)) ||
+                    (c.sede_contratacion && c.sede_contratacion.toLowerCase().includes(q));
+                const matchA = selectArea.value === "Todas" || (c.puesto || "General") === selectArea.value;
+                const matchF = faseFiltro === "Todas" || (c.fase_onboarding || "Listo para Ingreso") === faseFiltro;
+                return matchQ && matchA && matchF;
+            });
+
+            document.getElementById("rec-conteo-mostrando").textContent = `Mostrando ${filtrados.length} de ${contratados.length} contrataciones`;
+
+            // Renderizar Tabla y Mosaico
+            const tbody = document.getElementById("rec-tabla-body");
+            const mosaico = document.getElementById("rec-contenedor-mosaico");
+            tbody.innerHTML = "";
+            mosaico.innerHTML = "";
+
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-10 text-center text-slate-400 text-xs">
+                            Aún no hay personal contratado en esta vista. Mueve candidatos desde <strong>Aprobados / Continúan</strong> o pulsa <strong>Registrar Contratación</strong>.
+                        </td>
+                    </tr>
+                `;
+                mosaico.innerHTML = `
+                    <div class="col-span-full bg-white border border-slate-200/80 rounded-2xl p-10 text-center text-slate-400 text-sm">
+                        Aún no hay personal en Talento Reclutado.
+                    </div>
+                `;
+            } else {
+                filtrados.forEach(c => {
+                    const nombre = c.nombre || "Sin nombre";
+                    const partes = nombre.split(" ");
+                    const iniciales = (partes.length > 1 ? partes[0][0] + partes[1][0] : partes[0].substring(0, 2)).toUpperCase();
+                    const colorTag = getColorPuesto(c.puesto);
+                    const sede = c.sede_contratacion || c.cita_lugar || "Sede Central";
+                    const condiciones = c.condiciones_contrato || "Tiempo completo • Contrato base";
+                    const fechaInc = c.fecha_incorporacion || "Por confirmar";
+                    const faseOnb = c.fase_onboarding || "Listo para Ingreso";
+
+                    // Fila de tabla
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs shrink-0">
+                                        ${iniciales}
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-xs sm:text-sm">${nombre}</p>
+                                        <a href="https://wa.me/${c.telefono}" target="_blank" class="text-[11px] text-slate-500 hover:text-emerald-600">${c.telefono || 'Sin teléfono'}</a>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${colorTag}">${c.puesto || 'General'}</span>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <p class="font-semibold text-slate-800">🏢 ${sede}</p>
+                                <p class="text-[11px] text-slate-400 truncate max-w-[180px]">${c.direccion || 'Ubicación registrada'}</p>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <p class="font-semibold text-slate-800">${condiciones}</p>
+                                <span class="text-[10px] font-bold text-indigo-600">${faseOnb}</span>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <p class="font-semibold text-slate-800">📅 ${fechaInc}</p>
+                                <span class="inline-block mt-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">${faseOnb}</span>
+                            </td>
+                            <td class="py-3.5 px-5 text-right space-x-1.5 whitespace-nowrap">
+                                <button onclick="abrirModalDetalle('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-[11px] transition">
+                                    Ver CV / Ficha
+                                </button>
+                                <button onclick="abrirModalContratar('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] transition" title="Editar datos de ingreso">
+                                    ✏️
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+
+                    // Tarjeta en modo mosaico
+                    mosaico.innerHTML += `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${colorTag}">${c.puesto || 'General'}</span>
+                                <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">${faseOnb}</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs">${iniciales}</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">${nombre}</h4>
+                                    <p class="text-xs text-slate-500">🏢 ${sede}</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-xl text-xs text-slate-600 space-y-1">
+                                <p><strong>Condiciones:</strong> ${condiciones}</p>
+                                <p><strong>Incorporación:</strong> ${fechaInc}</p>
+                            </div>
+                            <div class="flex gap-2 pt-1">
+                                <button onclick="abrirModalDetalle('${c.id}')" class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold py-2 rounded-lg text-xs transition">Ver Expediente</button>
+                                <button onclick="abrirModalContratar('${c.id}')" class="px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 rounded-lg text-xs transition">Editar</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Renderizar tarjetas inferiores de Incorporaciones Clave (primeros 2 contratados)
+            const listaInc = document.getElementById("rec-lista-incorporaciones");
+            if (contratados.length === 0) {
+                listaInc.innerHTML = `<p class="col-span-full text-xs text-slate-400 py-4">Cuando contrates candidatos aparecerán aquí sus checklist de bienvenida y dotación.</p>`;
+            } else {
+                listaInc.innerHTML = contratados.slice(0, 2).map(c => {
+                    const nombre = c.nombre || "Candidato";
+                    const partes = nombre.split(" ");
+                    const iniciales = (partes.length > 1 ? partes[0][0] + partes[1][0] : partes[0].substring(0, 2)).toUpperCase();
+                    const sede = c.sede_contratacion || c.cita_lugar || "Sede Central";
+                    const uniformeOk = c.check_uniforme !== false;
+                    const contratoOk = c.check_contrato !== false;
+
+                    return `
+                        <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs">${iniciales}</div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-900 text-xs sm:text-sm">${nombre}</h4>
+                                            <p class="text-[11px] text-slate-500">${c.puesto || 'General'} • ${sede}</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">Listo</span>
+                                </div>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-600">✓ Uniforme y herramientas</span>
+                                        <span class="font-bold ${uniformeOk ? 'text-emerald-600' : 'text-amber-600'}">${uniformeOk ? 'OK' : 'Pendiente'}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-600">✓ Contrato y expediente</span>
+                                        <span class="font-bold ${contratoOk ? 'text-emerald-600' : 'text-amber-600'}">${contratoOk ? 'Validado' : 'Pendiente'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-slate-500 truncate">📅 ${c.fecha_incorporacion || 'Por definir'}</span>
+                                <a href="https://wa.me/${c.telefono}?text=${encodeURIComponent(`¡Hola ${partes[0]}! Bienvenido/a al equipo. Te confirmamos tu ingreso en ${sede} (${c.fecha_incorporacion || 'próximamente'}).`)}" target="_blank" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-[11px] font-bold px-3 py-1.5 rounded-lg transition shrink-0">
+                                    Enviar Kit Bienvenida
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
         }
 
         window.eliminarCandidatoDefinitivo = async (id, nombre) => {
@@ -2461,6 +3193,10 @@
         document.getElementById("buscador").addEventListener("input", (e) => {
             textoBusqueda = e.target.value.toLowerCase();
             renderizarTablero();
+            if (vistaActual === "reclutados") {
+                document.getElementById("rec-buscador").value = e.target.value;
+                renderizarTalentoReclutado();
+            }
         });
 
         window.cambiarEstatus = async (id, nuevoEstatus) => {
@@ -2582,7 +3318,8 @@
             const mapaFases = {
                 'nuevo': 'Nuevos Postulantes',
                 'entrevista': 'En Entrevista',
-                'aprobado': 'Aprobados / Continúan'
+                'aprobado': 'Aprobados / Continúan',
+                'contratado': 'Talento Reclutado'
             };
 
             document.getElementById("desc-texto-nombre").textContent = nombre;
@@ -2652,10 +3389,11 @@
             }
         });
 
-        // NAVEGACIÓN ENTRE TABLERO KANBAN, DESCARTADOS Y AJUSTES
+        // NAVEGACIÓN ENTRE KANBAN, TALENTO RECLUTADO, DESCARTADOS Y AJUSTES
         window.cambiarVista = (vista) => {
             vistaActual = vista;
             const kanban = document.getElementById("vista-kanban");
+            const reclutados = document.getElementById("vista-reclutados");
             const desc = document.getElementById("vista-descartados");
             const ajustes = document.getElementById("vista-ajustes");
             const filtros = document.getElementById("filtros-puestos");
@@ -2666,32 +3404,41 @@
             const btnVaciar = document.getElementById("btn-vaciar-descartados");
 
             const navKanban = document.getElementById("nav-kanban");
+            const navReclutados = document.getElementById("nav-reclutados");
             const navDesc = document.getElementById("nav-descartados");
             const navAjustes = document.getElementById("nav-ajustes");
             const btnSideAjustes = document.getElementById("btn-sidebar-ajustes");
 
             navKanban.className = "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 font-medium text-sm transition";
+            navReclutados.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 font-medium text-sm transition border border-transparent";
             navDesc.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 font-medium text-sm transition border border-transparent";
             navAjustes.className = "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 font-medium text-sm transition";
             btnSideAjustes.className = "text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 py-1.5 px-2 rounded-lg transition flex items-center justify-center gap-1.5 bg-white border border-slate-200/80 shadow-2xs";
+
+            kanban.classList.add("hidden");
+            reclutados.classList.add("hidden");
+            desc.classList.add("hidden");
+            ajustes.classList.add("hidden");
+            filtros.classList.add("hidden");
+            kpis.classList.add("hidden");
+            encabezado.classList.add("hidden");
+            btnVaciar.classList.add("hidden");
+            btnVaciar.classList.remove("flex");
 
             if (vista === 'kanban') {
                 kanban.classList.remove("hidden");
                 filtros.classList.remove("hidden");
                 kpis.classList.remove("hidden");
                 encabezado.classList.remove("hidden");
-                desc.classList.add("hidden");
-                ajustes.classList.add("hidden");
-                btnVaciar.classList.add("hidden");
-                btnVaciar.classList.remove("flex");
                 titulo.textContent = "Flujo de Reclutamiento";
-                subtitulo.textContent = "Arrastra y suelta las tarjetas entre columnas para avanzar o descartar postulantes en tiempo real.";
+                subtitulo.textContent = "Arrastra y suelta las tarjetas entre columnas para avanzar, contratar o descartar postulantes en tiempo real.";
                 navKanban.className = "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-indigo-50 text-indigo-700 font-medium text-sm transition";
+            } else if (vista === 'reclutados') {
+                reclutados.classList.remove("hidden");
+                navReclutados.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-indigo-50 text-indigo-700 font-medium text-sm transition border border-transparent";
+                renderizarTalentoReclutado();
             } else if (vista === 'descartados') {
-                kanban.classList.add("hidden");
-                filtros.classList.add("hidden");
                 kpis.classList.remove("hidden");
-                ajustes.classList.add("hidden");
                 encabezado.classList.remove("hidden");
                 desc.classList.remove("hidden");
                 btnVaciar.classList.remove("hidden");
@@ -2700,13 +3447,6 @@
                 subtitulo.textContent = "Restaura postulantes al flujo activo o elimínalos definitivamente para liberar espacio.";
                 navDesc.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-indigo-50 text-indigo-700 font-medium text-sm transition border border-transparent";
             } else if (vista === 'ajustes') {
-                kanban.classList.add("hidden");
-                filtros.classList.add("hidden");
-                kpis.classList.add("hidden");
-                desc.classList.add("hidden");
-                encabezado.classList.add("hidden");
-                btnVaciar.classList.add("hidden");
-                btnVaciar.classList.remove("flex");
                 ajustes.classList.remove("hidden");
                 navAjustes.className = "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-indigo-50 text-indigo-700 font-medium text-sm transition";
                 btnSideAjustes.className = "text-xs font-semibold text-indigo-700 bg-indigo-100/80 py-1.5 px-2 rounded-lg transition flex items-center justify-center gap-1.5 border border-indigo-200";
@@ -2716,9 +3456,7 @@
             renderizarTablero();
         };
 
-        // ==========================================
         // MODAL DETALLE COMPLETO (CON VISOR DE CV)
-        // ==========================================
         window.abrirModalDetalle = (id) => {
             const c = candidatosGlobal.find(item => item.id === id);
             if (!c) return;
@@ -2739,14 +3477,21 @@
             document.getElementById("det-notas").value = c.notas_rh || "";
             document.getElementById("det-select-etapa").value = c.estatus || "nuevo";
 
-            // Calcular afinidad orientativa según datos capturados
+            const btnSiguiente = document.getElementById("det-btn-siguiente");
+            if ((c.estatus || "nuevo") === "aprobado") {
+                btnSiguiente.innerHTML = '<span>🎖️ Contratar / Reclutado</span>';
+                btnSiguiente.className = "flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 sm:py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-sm";
+            } else {
+                btnSiguiente.innerHTML = '<span>✓ Continuar proceso</span>';
+                btnSiguiente.className = "flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 sm:py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-sm";
+            }
+
             let score = 78;
             if (c.experiencia && !String(c.experiencia).toLowerCase().includes("sin experiencia")) score += 10;
             if (c.cv_url && String(c.cv_url).trim() !== "" && String(c.cv_url).trim() !== "0") score += 6;
             if (c.direccion && String(c.direccion).trim() !== "") score += 4;
             document.getElementById("det-score").textContent = `✨ ${Math.min(score, 98)}% Match`;
 
-            // Configurar Visor de CV del panel izquierdo
             const cvRaw = c.cv_url ? String(c.cv_url).trim() : "";
             const tieneCV = cvRaw !== "" && cvRaw !== "0" && cvRaw.toLowerCase() !== "no adjuntado";
 
@@ -2799,6 +3544,10 @@
 
         window.cambiarEtapaDesdeModal = async (nuevaEtapa) => {
             if (!candidatoSeleccionadoId) return;
+            if (nuevaEtapa === "contratado") {
+                abrirModalContratar(candidatoSeleccionadoId);
+                return;
+            }
             await updateDoc(doc(db, "candidatos", candidatoSeleccionadoId), {
                 estatus: nuevaEtapa,
                 actualizado_por: usuarioActualNombre
@@ -2809,6 +3558,11 @@
             if (!candidatoSeleccionadoId) return;
             if (tipo === 'descartado') {
                 abrirModalDescarte(candidatoSeleccionadoId);
+                return;
+            }
+            const c = candidatosGlobal.find(item => item.id === candidatoSeleccionadoId);
+            if (c && (c.estatus || "nuevo") === "aprobado") {
+                abrirModalContratar(candidatoSeleccionadoId);
                 return;
             }
             abrirModalAvanzar(candidatoSeleccionadoId);
